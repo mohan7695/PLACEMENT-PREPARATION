@@ -1,0 +1,29 @@
+import java.util.*;
+public class Main{
+  public static void main(String[] args){
+    Scanner sc = new Scanner(System.in);
+
+    String s  = sc.nextLine();
+    int pos = s.indexOf('=');
+    s = s.substring(pos + 1).trim();
+    s = s.replace("\"", "");
+
+    System.out.println(valiMobile(s));
+  }
+  public static int valiMobile(String s){
+
+      int k = s.length();
+      for(char ch : s.toCharArray()){
+        if(!Character.isDigit(ch)){
+          return 0;
+        }
+      }
+      if( k == 10){
+        if(s.charAt(0) == '6' || s.charAt(0) == '7' || s.charAt(0) == '8' || s.charAt(0) == '9' ){
+            return 1;
+        }
+      }
+        return 0;
+
+  }
+}
